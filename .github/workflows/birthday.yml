@@ -1,0 +1,13 @@
+name: Birthday Automation
+   on:
+     schedule:
+       - cron: '30 3 * * *'  # 9:00 AM IST (UTC+5:30)
+   jobs:
+     send-wishes:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v3
+         - name: Install dependencies
+           run: pip install pandas openpyxl
+         - name: Run script
+           run: python birthday_automation.py
